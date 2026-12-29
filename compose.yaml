@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: momoshiki29/love-calculator:v1
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - love-data:/data
+
+volumes:
+  love-data:
